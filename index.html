@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Day for Gomathi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="star-background" id="stars"></div>
+
+  <!-- INTRO -->
+  <section id="intro" class="screen active">
+    <div class="intro-content" id="introContent">
+      <p class="eyebrow">A little surprise, made with love</p>
+      <h1>A Special Day<br>For <span>Gomathi</span></h1>
+      <p class="intro-subtitle">Someone special deserves something magical.</p>
+      <button id="startBtn" class="main-btn">Begin Your Journey ✦</button>
+    </div>
+    <div id="countdownOverlay" class="countdown-overlay hidden">
+      <span id="countdownNumber">3</span>
+    </div>
+  </section>
+
+  <!-- DOB NUMBER PUZZLE -->
+  <section id="puzzleScreen" class="screen">
+    <div class="section-heading">
+      <p class="eyebrow">A date written in the stars</p>
+      <h2>Unlock the <span>birthday numbers</span></h2>
+      <p>Arrange the numbers to reveal the day Gomathi was born.</p>
+    </div>
+
+    <div class="dob-puzzle-wrap">
+      <div id="dobSlots" class="dob-date-slots" aria-label="Arrange the birthday date"></div>
+      <p id="dobProgress" class="dob-progress">0 / 8 numbers placed</p>
+      <div id="dobNumberTray" class="dob-number-tray"></div>
+      <p class="dob-hint">Tap a number, then tap the place where it belongs.</p>
+    </div>
+
+    <div id="dobReveal" class="hidden">
+      <p class="eyebrow">The day the world got brighter</p>
+      <h2>17 · 12 · 2004</h2>
+      <div id="ageNumber" class="dob-age-number">21</div>
+      <p id="ageLabel" class="dob-age-label">Beautiful Years</p>
+      <p id="ageGreeting">Happy Birthday, Gomathi!</p>
+      <button id="dobContinueBtn" class="main-btn">Unlock Your Surprise ✦</button>
+    </div>
+  </section>
+
+  <!-- CAKE -->
+  <section id="cakeScreen" class="screen">
+    <div class="section-heading">
+      <p class="eyebrow">Make a beautiful wish</p>
+      <h2>Happy Birthday, <span>Gomathi!</span></h2>
+      <p>A little birthday cake, just for you.</p>
+    </div>
+    <div id="cakeStage" class="cake-stage">
+      <div class="cake">
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <div id="candleSmoke"></div>
+    </div>
+    <p id="makeWishText">Close your eyes and make a wish...</p>
+    <button id="blowCandlesBtn" class="main-btn">Blow the Candles ✨</button>
+    <p id="cakeHint">Tap the button to make your wish come true.</p>
+    <p id="cakeNextMessage" class="hidden">May every wish find its way to you. ❤️</p>
+    <button id="cakeContinueBtn" class="main-btn hidden">Continue ✦</button>
+  </section>
+
+  <!-- BOUQUET -->
+  <section id="bouquetReveal" class="screen">
+    <canvas id="particleCanvas"></canvas>
+    <div class="bouquet-content">
+      <p class="eyebrow">A bouquet, from the heart</p>
+      <h2>You deserve all the flowers in the world, <span>Gomathi.</span></h2>
+      <div class="bouquet-art"></div>
+      <button id="continueBtn" class="main-btn">Accept These Flowers 🌹</button>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY WISH -->
+  <section id="birthdayScreen" class="screen">
+    <div class="birthday-content">
+      <p class="eyebrow">Today is all about you</p>
+      <h1>Happy Birthday<br><span>Gomathi</span></h1>
+      <p>May your life always bloom with happiness, love and endless beautiful moments.</p>
+      <p class="love-line">You deserve every little happiness in this world. ❤️</p>
+      <button id="birthdayContinueBtn" class="main-btn">A Wish Among the Stars ✨</button>
+    </div>
+  </section>
+
+  <!-- WISHING STAR -->
+  <section id="starWishScreen" class="screen">
+    <div id="shootingStar"></div>
+    <div class="star-wish-content">
+      <p class="eyebrow">A wish written in the stars</p>
+      <h2 id="starMessage">Some wishes are too beautiful to say aloud...</h2>
+      <button id="revealPhotoBtn" class="main-btn hidden">Discover Your Starlight ✦</button>
+    </div>
+  </section>
+
+  <!-- STAR PHOTO REVEAL -->
+  <section id="photoRevealScreen" class="screen">
+    <div class="section-heading">
+      <p class="eyebrow">A constellation made for you</p>
+      <h2>You're my <span>brightest star</span></h2>
+    </div>
+
+    <canvas id="photoCanvas"></canvas>
+    <img id="sourcePhoto" src="assets/images/photo.jpeg" alt="Gomathi" hidden>
+
+    <p class="photo-caption">Every star reminds me of you. ❤️</p>
+
+    <button id="songContinueBtn" class="main-btn hidden">
+      A Song For You 🎵
+    </button>
+  </section>
+
+  <!-- SONG PLAYER -->
+  <section id="songScreen" class="screen">
+    <div class="section-heading">
+      <p class="eyebrow">A melody from my heart</p>
+      <h2>My <span>Pen Poove...</span></h2>
+      <p>This song is dedicated to you. ❤️</p>
+    </div>
+
+    <div class="heart-player">
+      <button id="audioPlayBtn" class="audio-play-btn" aria-label="Play song">▶</button>
+      <div class="heart-player-info">
+        <div class="heart-player-track">
+          <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
+          <input type="range" id="audioProgress" min="0" max="100" value="0" aria-label="Song progress">
+        </div>
+        <div class="audio-time">
+          <span id="audioCurrentTime">0:00</span>
+          <span id="audioDuration">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <audio id="dedicationAudio" preload="auto">
+      <source src="assets/audio/seramal.mpeg" type="audio/mpeg">
+    </audio>
+
+    <button id="letterBtn" class="main-btn">Read My Heart 💌</button>
+  </section>
+
+  <!-- GRAND FINALE -->
+  <section id="finaleScreen" class="screen">
+    <div id="finaleEffects"></div>
+    <div class="finale-content">
+      <p class="eyebrow">With all the love in the world</p>
+      <div class="finale-photo-frame">
+        <img src="assets/images/photo.jpeg" alt="Gomathi">
+      </div>
+      <h1>Happy Birthday,<br><span>My Wifeyy!</span></h1>
+      <p>You are loved more than words could ever explain.</p>
+      <p class="finale-signature">Forever Yours ❤️</p>
+      <button id="openLetterBtn" class="main-btn">A Letter For You 💌</button>
+    </div>
+  </section>
+
+  <!-- FINAL LOVE LETTER -->
+  <section id="letterScreen" class="screen">
+    <div class="letter-background-glow"></div>
+    <div class="letter-content">
+      <p class="eyebrow">A few words from my heart</p>
+
+      <div class="envelope-scene">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="letter-paper">
+            <div class="letter-inner">
+              <p class="letter-date">On your special day...</p>
+              <h2>My Dearest <span>Wifeyy</span></h2>
+
+              <p>En Wifeyy... ❤️
+
+                Innaiku un birthday diii! First of all, happiest birthday to my favourite person! 🥹
+
+                Unkitta enna sollanumne theriyala di. Unna paatha mattum podhum, enakku automatically smile vandhurum. Sometimes unna romba tease pannuven, sometimes unnecessary-ah sandai poduven... but at the end of the day, enakku venum na nee mattum dhaan.
+
+                Nee happy-ah irukkanum, nalla saapdanum, un health-ah paathukanum. Unakku edhavadhu kashtam na en kitta sollanum. Ellathayum thaniya handle pannanum nu ninaikkadha di.
+
+                Unakku naan always oru safe place-ah irukkanum. Un smile-ah vida azhagana gift enakku vera edhuvum illa.
+
+                Indha birthday unakku neraya happiness, beautiful memories, unexpected surprises ellame kondu varanum. Nee aasai padra ellame konjam konjama unakku kidaikkanum.
+
+                And please, innaiku mattum illa... eppovume ippadiye sirichittu iru. Un smile romba azhagu di!
+
+                Once again, Happy Birthday my Wifeyy! Love you loads! ❤️🎂
+
+                Love you di, my girl. ❤️</p>
+
+              <p>Another year, another birthday, but one thing will never change — my love for you.</p>
+
+              <p>You are my favourite part of every day, my sweetest weakness, and my forever person.</p>
+
+              <p>Happy Birthday, my Wifeyy. No matter how many birthdays pass, I'll keep choosing you, loving you, and making you feel special... always.</p>
+
+              <p class="letter-final-line">You are my today, my tomorrow, and my forever. 🖤</p>
+
+              <p class="letter-signature">Forever yours,<br><span>Your Husband 🖤</span></p>
+            </div>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+        </div>
+      </div>
+
+      <button id="openEnvelopeBtn" class="main-btn">Open Your Letter 💌</button>
+      <p id="letterHint">One last thing I want you to know...</p>
+      <p class="letter-footer hidden" id="letterFooter">With endless love, today and always. ❤️</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
