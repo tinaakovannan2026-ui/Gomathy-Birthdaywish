@@ -748,10 +748,29 @@ p {
 
 /* FINALE */
 
+/* FINALE */
+
 #finaleScreen {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  justify-content: center;
+  padding-top: 35px;
+  padding-bottom: 45px;
 }
 
+#finaleEffects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finale-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 100%;
+  flex-shrink: 0;
+}
 #finaleEffects {
   position: absolute;
   inset: 0;
